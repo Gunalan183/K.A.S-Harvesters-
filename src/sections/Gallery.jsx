@@ -1,39 +1,40 @@
-import { useState, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Play, Camera, Video } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Play, Camera, Clapperboard } from 'lucide-react';
 import SectionWrapper from '../components/SectionWrapper';
 import { VIDEOS, BUSINESS } from '../data/constants';
 
-
-
 function VideoModal({ video, onClose }) {
-  const videoRef = useRef(null);
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] bg-field-950/90 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
     >
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
+        className="absolute top-5 right-5 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
         aria-label="Close video"
       >
         <X size={20} />
       </button>
       <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.9, opacity: 0 }}
-        transition={{ duration: 0.25 }}
+        initial={{ scale: 0.92, opacity: 0, y: 16 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.92, opacity: 0, y: 16 }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         className="w-full max-w-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <video
-          ref={videoRef}
           src={video.src}
           poster={video.poster}
           controls
@@ -41,23 +42,22 @@ function VideoModal({ video, onClose }) {
           playsInline
           className="w-full rounded-2xl shadow-2xl bg-black max-h-[80vh]"
         />
-        <div className="mt-3 text-center">
+        <div className="mt-4 text-center">
           <p className="font-tamil text-white font-bold text-lg">{video.titleTa}</p>
-          <p className="font-tamil text-gray-400 text-sm mt-1">{video.descTa}</p>
+          <p className="font-tamil text-field-200/70 text-sm mt-1">{video.descTa}</p>
         </div>
       </motion.div>
     </motion.div>
   );
 }
 
-// The 6 specific photos to showcase
 const PHOTO_ITEMS = [
   { src: '/images/tractor-karthar-lorry.jpeg',   alt: 'K.A.S Harvesters Kartar 4000 Combine Harvester', caption: 'Kartar 4000 Combine Harvester' },
-  { src: '/images/karthar-01.jpeg',             alt: 'Kartar Harvester close view',                     caption: 'Kartar Harvester close view' },
+  { src: '/images/karthar-01.jpeg',             alt: 'Kartar Harvester close view',                     caption: 'Kartar Harvester' },
   { src: '/images/karthar-in-place.jpeg',       alt: 'Kartar Harvester in field',                       caption: 'Kartar Harvester in field' },
   { src: '/images/karthar-with-lorry-02.jpeg',  alt: 'K.A.S Harvesters combine harvester with lorry',   caption: 'Harvester with Lorry' },
   { src: '/images/karthar-with-lorry-03.jpeg',  alt: 'Harvester with transport lorry',                  caption: 'Harvester with transport lorry' },
-  { src: '/images/karthar-with-lorry.jpeg',     alt: 'Kartar harvester loaded on lorry',                caption: 'Kartar harvester loaded on lorry' },
+  { src: '/images/karthar-with-lorry.jpeg',     alt: 'Kartar harvester loaded on lorry',                caption: 'Harvester on Transport' },
 ];
 
 export default function Gallery() {
@@ -69,226 +69,229 @@ export default function Gallery() {
   const prev = () => setLightboxIndex((i) => (i - 1 + PHOTO_ITEMS.length) % PHOTO_ITEMS.length);
   const next = () => setLightboxIndex((i) => (i + 1) % PHOTO_ITEMS.length);
 
-  const handleKey = (e) => {
+  useEffect(() => {
     if (lightboxIndex === null) return;
-    if (e.key === 'ArrowLeft') prev();
-    if (e.key === 'ArrowRight') next();
-    if (e.key === 'Escape') closeLightbox();
-  };
+    const onKey = (e) => {
+      if (e.key === 'ArrowLeft') prev();
+      if (e.key === 'ArrowRight') next();
+      if (e.key === 'Escape') closeLightbox();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxIndex]);
 
   return (
-    <SectionWrapper id="gallery" className="py-16 bg-[#f7faf7] relative" onKeyDown={handleKey}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+    <SectionWrapper id="gallery" className="py-20 lg:py-24 bg-cream relative overflow-hidden">
+      <div className="absolute -left-20 bottom-0 w-72 h-72 rounded-full bg-field-100/50 blur-3xl pointer-events-none" />
 
-          {/* ── Left Column: Photo Gallery ── */}
-          <div className="lg:col-span-7 flex flex-col">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
 
-            {/* Section header */}
-            <div className="mb-7">
-              <div className="flex items-center gap-2 mb-1">
-                <span className="w-1 h-6 rounded-full bg-[#FAB818] inline-block" />
-                <p className="text-[#FAB818] font-bold text-xs uppercase tracking-widest">Our Work</p>
-              </div>
-              <h2 className="font-tamil text-2xl md:text-3xl font-black text-[#0B3A1C] leading-tight">
-                எங்கள் பணியின் புகைப்படங்கள்
-              </h2>
-              <p className="text-gray-500 text-xs mt-1">Click any photo to view full size</p>
-            </div>
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.55 }}
+          className="mb-12"
+        >
+          <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-field-600 bg-white border border-field-200 px-4 py-1.5 rounded-full mb-4 shadow-sm">
+            <Camera size={12} className="text-paddy-600" />
+            Gallery & Videos
+          </span>
+          <h2 className="font-tamil text-3xl md:text-[2.75rem] font-black text-field-950 leading-tight">
+            எங்கள் பணியின் புகைப்படங்கள்
+          </h2>
+          <p className="font-display italic text-field-800/70 text-lg mt-1">
+            Moments from the fields
+          </p>
+          <div className="flex items-center gap-2 mt-5">
+            <span className="h-px w-10 bg-paddy-400" />
+            <span className="w-2 h-2 rotate-45 bg-paddy-400" />
+          </div>
+        </motion.div>
 
-            {/* Magazine layout: 1 large hero + 2-col grid */}
-            <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-              {/* Row 1: Featured large image */}
+          {/* ── Photos ── */}
+          <div className="lg:col-span-7">
+            <div className="flex flex-col gap-4">
+
+              {/* Featured */}
               <motion.button
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.55 }}
                 onClick={() => openLightbox(0)}
-                className="relative group w-full rounded-2xl overflow-hidden bg-gray-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FAB818]"
-                style={{ height: '240px' }}
+                className="relative group w-full rounded-[1.75rem] overflow-hidden bg-field-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-field-600"
+                style={{ height: '300px' }}
                 aria-label={PHOTO_ITEMS[0].alt}
               >
                 <img
                   src={PHOTO_ITEMS[0].src}
                   alt={PHOTO_ITEMS[0].alt}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-                {/* Caption badge */}
-                <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
-                  <span className="font-bold text-white text-sm drop-shadow leading-tight">
-                    {PHOTO_ITEMS[0].caption}
-                  </span>
-                  <span className="shrink-0 w-7 h-7 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
-                    <Camera size={13} className="text-white" />
+                <div className="absolute inset-0 bg-gradient-to-t from-field-950/60 via-field-950/10 to-transparent" />
+                <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
+                  <span className="font-tamil font-bold text-white text-base drop-shadow">{PHOTO_ITEMS[0].caption}</span>
+                  <span className="shrink-0 w-9 h-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                    <Camera size={15} />
                   </span>
                 </div>
               </motion.button>
 
-              {/* Row 2: 2 medium images */}
-              <div className="grid grid-cols-2 gap-3">
+              {/* 2 medium */}
+              <div className="grid grid-cols-2 gap-4">
                 {PHOTO_ITEMS.slice(1, 3).map((img, i) => (
                   <motion.button
                     key={img.src}
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: i * 0.1 }}
+                    transition={{ duration: 0.5, delay: i * 0.08 }}
                     onClick={() => openLightbox(i + 1)}
-                    className="relative group rounded-2xl overflow-hidden bg-gray-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FAB818]"
-                    style={{ height: '160px' }}
+                    className="relative group rounded-[1.25rem] overflow-hidden bg-field-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-field-600"
+                    style={{ height: '180px' }}
                     aria-label={img.alt}
                   >
                     <img
                       src={img.src}
                       alt={img.alt}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-                    <div className="absolute bottom-2.5 left-2.5 right-2.5">
-                      <span className="font-bold text-white text-[11px] leading-tight line-clamp-1 drop-shadow">
-                        {img.caption}
-                      </span>
+                    <div className="absolute inset-0 bg-gradient-to-t from-field-950/55 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <span className="font-tamil font-bold text-white text-xs leading-tight line-clamp-1 drop-shadow">{img.caption}</span>
                     </div>
                   </motion.button>
                 ))}
               </div>
 
-              {/* Row 3: 3 small images */}
-              <div className="grid grid-cols-3 gap-3">
+              {/* 3 small */}
+              <div className="grid grid-cols-3 gap-4">
                 {PHOTO_ITEMS.slice(3, 6).map((img, i) => (
                   <motion.button
                     key={img.src}
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: i * 0.08 }}
+                    transition={{ duration: 0.5, delay: i * 0.06 }}
                     onClick={() => openLightbox(i + 3)}
-                    className="relative group rounded-xl overflow-hidden bg-gray-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FAB818]"
-                    style={{ height: '110px' }}
+                    className="relative group rounded-[1rem] overflow-hidden bg-field-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-field-600"
+                    style={{ height: '130px' }}
                     aria-label={img.alt}
                   >
                     <img
                       src={img.src}
                       alt={img.alt}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-field-950/60 via-transparent to-transparent" />
                     <div className="absolute bottom-2 left-2 right-2">
-                      <span className="font-bold text-white text-[10px] leading-tight line-clamp-2 drop-shadow block">
-                        {img.caption}
-                      </span>
+                      <span className="font-tamil font-bold text-white text-[10px] leading-tight line-clamp-2 drop-shadow block">{img.caption}</span>
                     </div>
                   </motion.button>
                 ))}
               </div>
             </div>
 
-            {/* View More Photos Button */}
-            <div className="mt-5">
+            <div className="mt-6">
               <a
                 href={BUSINESS.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#0B3A1C] hover:bg-[#072412] text-white px-5 py-2.5 rounded-full font-bold text-xs md:text-sm shadow-md transition-all font-tamil"
+                className="inline-flex items-center gap-2 bg-field-800 hover:bg-field-700 text-white px-6 py-3 rounded-full font-bold text-sm shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5"
               >
                 <Camera size={15} />
-                <span>View More Photos 📷</span>
+                View More Photos
               </a>
             </div>
           </div>
 
-          {/* Divider between columns */}
-          <div className="hidden lg:block lg:col-span-1 w-[1px] bg-gray-200 h-full justify-self-center" />
+          {/* Divider */}
+          <div className="hidden lg:block lg:col-span-1 w-px bg-field-200 h-full justify-self-center" />
 
-          {/* ── Right Column: Videos (40% Width) ── */}
-          <div className="lg:col-span-4 flex flex-col">
-            <h2 className="font-tamil text-2xl md:text-3xl font-black text-[#0B3A1C] mb-2 text-left">
-              எங்கள் இயந்திரங்கள் செயல்பாட்டில் 🌿
-            </h2>
-            <p className="font-tamil text-xs md:text-sm text-gray-500 font-semibold mb-6 text-left">
+          {/* ── Videos ── */}
+          <div id="videos" className="lg:col-span-4">
+            <h3 className="font-tamil text-2xl md:text-3xl font-black text-field-950 mb-1.5">
+              இயந்திரங்கள் செயல்பாட்டில்
+            </h3>
+            <p className="font-tamil text-ink/50 text-xs md:text-sm mb-7">
               எங்கள் இயந்திரங்கள் வயலில் எப்படி செயல்படுகின்றன என்பதை பாருங்கள்
             </p>
 
-            {/* Videos stack */}
-            <div className="space-y-4 mb-6">
-              {VIDEOS.map((video, idx) => (
-                <div key={video.src} className="flex gap-4 items-center bg-white border border-gray-100 p-2.5 rounded-2xl shadow-sm hover:shadow-md transition-all">
-
-                  {/* Thumbnail with Play Button Overlay */}
+            <div className="space-y-4 mb-8">
+              {VIDEOS.map((video) => (
+                <motion.div
+                  key={video.src}
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.25 }}
+                  className="flex gap-4 items-center bg-white border border-field-100 rounded-2xl p-3 shadow-[0_2px_14px_rgba(18,38,18,0.05)] hover:shadow-[0_12px_30px_rgba(18,38,18,0.1)] transition-shadow duration-300"
+                >
                   <button
                     onClick={() => setActiveVideo(video)}
-                    className="relative w-28 h-18 rounded-xl overflow-hidden bg-gray-100 shrink-0 cursor-pointer block group focus:outline-none focus:ring-2 focus:ring-[#FAB818]"
+                    className="relative w-28 h-20 rounded-xl overflow-hidden bg-field-100 shrink-0 cursor-pointer block group focus:outline-none focus:ring-2 focus:ring-field-600"
+                    aria-label={`Play: ${video.title}`}
                   >
                     <img
                       src={video.poster}
                       alt={video.title}
                       loading="lazy"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-black/20 transition-colors" />
-                    {/* Play circle icon matching mockup */}
+                    <div className="absolute inset-0 bg-field-950/15" />
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-8 h-8 rounded-full bg-green-700 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                        <Play size={13} className="text-white fill-current ml-0.5" />
+                      <div className="w-9 h-9 rounded-full bg-field-800/90 backdrop-blur flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                        <Play size={14} className="text-paddy-300 fill-current ml-0.5" />
                       </div>
                     </div>
                   </button>
 
-                  {/* Video text details */}
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-sans font-black text-xs md:text-sm text-gray-900 truncate leading-snug">
+                    <h4 className="font-sans font-bold text-field-950 text-[13px] leading-snug truncate">
                       {video.title}
-                    </h3>
-                    <p className="font-tamil font-black text-[11px] md:text-xs text-[#0B3A1C] mt-0.5 truncate leading-tight">
+                    </h4>
+                    <p className="font-tamil font-bold text-field-700 text-[11px] mt-0.5 truncate">
                       {video.titleTa}
                     </p>
-                    <p className="font-tamil text-gray-400 text-[10px] md:text-[11px] leading-tight truncate mt-1">
+                    <p className="font-tamil text-ink/45 text-[10px] mt-1 leading-tight line-clamp-2">
                       {video.descTa}
                     </p>
                   </div>
-
-                </div>
+                </motion.div>
               ))}
             </div>
 
-            {/* View More Videos Button */}
-            <div className="mt-auto text-left">
-              <a
-                href={BUSINESS.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#0B3A1C] hover:bg-[#072412] text-white px-5 py-2.5 rounded-full font-bold text-xs md:text-sm shadow-md transition-all font-tamil"
-              >
-                <Video size={15} />
-                <span>View More Videos 🎥</span>
-              </a>
-            </div>
-
+            <a
+              href={BUSINESS.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-white border border-field-200 text-field-800 hover:bg-field-50 px-6 py-3 rounded-full font-bold text-sm shadow-sm hover:shadow-md transition-all duration-300"
+            >
+              <Clapperboard size={15} className="text-paddy-600" />
+              மேலும் வீடியோக்கள்
+            </a>
           </div>
-
         </div>
       </div>
 
-      {/* Lightbox for Gallery */}
+      {/* ── Lightbox ── */}
       <AnimatePresence>
         {lightboxIndex !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4"
+            className="fixed inset-0 z-[100] bg-field-950/90 backdrop-blur-sm flex items-center justify-center p-4"
             onClick={closeLightbox}
           >
             <button
               onClick={closeLightbox}
-              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+              className="absolute top-5 right-5 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
               aria-label="Close lightbox"
             >
               <X size={20} />
@@ -296,7 +299,7 @@ export default function Gallery() {
 
             <button
               onClick={(e) => { e.stopPropagation(); prev(); }}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
               aria-label="Previous image"
             >
               <ChevronLeft size={22} />
@@ -304,27 +307,29 @@ export default function Gallery() {
 
             <motion.div
               key={lightboxIndex}
-              initial={{ opacity: 0, scale: 0.92 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.92 }}
-              transition={{ duration: 0.25 }}
-              className="max-w-4xl max-h-[85vh] flex flex-col items-center gap-3"
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-4xl max-h-[85vh] flex flex-col items-center gap-4"
               onClick={(e) => e.stopPropagation()}
             >
-              <img
-                src={PHOTO_ITEMS[lightboxIndex]?.src}
-                alt={PHOTO_ITEMS[lightboxIndex]?.alt}
-                className="max-h-[75vh] max-w-full rounded-xl object-contain shadow-2xl"
-              />
+              <div className="rounded-2xl overflow-hidden shadow-2xl bg-field-950/40">
+                <img
+                  src={PHOTO_ITEMS[lightboxIndex]?.src}
+                  alt={PHOTO_ITEMS[lightboxIndex]?.alt}
+                  className="max-h-[72vh] max-w-full object-contain"
+                />
+              </div>
               <div className="text-center">
-                <p className="font-tamil text-white text-base">{PHOTO_ITEMS[lightboxIndex]?.caption}</p>
-                <p className="text-white/50 text-xs mt-1">{lightboxIndex + 1} / {PHOTO_ITEMS.length}</p>
+                <p className="font-tamil text-white font-bold">{PHOTO_ITEMS[lightboxIndex]?.caption}</p>
+                <p className="text-field-200/60 text-xs mt-1">{lightboxIndex + 1} / {PHOTO_ITEMS.length}</p>
               </div>
             </motion.div>
 
             <button
               onClick={(e) => { e.stopPropagation(); next(); }}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
               aria-label="Next image"
             >
               <ChevronRight size={22} />
@@ -333,13 +338,12 @@ export default function Gallery() {
         )}
       </AnimatePresence>
 
-      {/* Video Modal Player */}
+      {/* Video modal */}
       <AnimatePresence>
         {activeVideo && (
           <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
         )}
       </AnimatePresence>
-
     </SectionWrapper>
   );
 }

@@ -1,54 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=Merriweather:wght@400;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&display=swap');
 
 @import "tailwindcss";
 
 @theme {
   --font-tamil: 'Noto Sans Tamil', 'Inter', sans-serif;
   --font-sans: 'Inter', 'Noto Sans Tamil', sans-serif;
-  --font-serif: 'Merriweather', serif;
+  --font-display: 'Fraunces', 'Noto Sans Tamil', serif;
 
-  /* Agricultural Color Palette */
-  --color-agri-green-50: #f0faf0;
-  --color-agri-green-100: #d8f3d8;
-  --color-agri-green-200: #b3e8b3;
-  --color-agri-green-300: #7dd87d;
-  --color-agri-green-400: #4ec14e;
-  --color-agri-green-500: #2da82d;
-  --color-agri-green-600: #1f8a1f;
-  --color-agri-green-700: #1a6e1a;
-  --color-agri-green-800: #175717;
-  --color-agri-green-900: #124712;
-  --color-agri-green-950: #0a2d0a;
+  /* Paddy Field Palette — clean & airy */
+  --color-field-50: #f6faf3;
+  --color-field-100: #e9f4e4;
+  --color-field-200: #d3e8cc;
+  --color-field-300: #aed5a4;
+  --color-field-400: #82bc76;
+  --color-field-500: #5ea051;
+  --color-field-600: #47813d;
+  --color-field-700: #386631;
+  --color-field-800: #2d5129;
+  --color-field-900: #264424;
+  --color-field-950: #122612;
 
-  --color-harvest-50: #fffbeb;
-  --color-harvest-100: #fef3c7;
-  --color-harvest-200: #fde68a;
-  --color-harvest-300: #fcd34d;
-  --color-harvest-400: #fbbf24;
-  --color-harvest-500: #f59e0b;
-  --color-harvest-600: #d97706;
-  --color-harvest-700: #b45309;
-  --color-harvest-800: #92400e;
-  --color-harvest-900: #78350f;
+  --color-paddy-50: #fdf9ec;
+  --color-paddy-100: #faf0cd;
+  --color-paddy-200: #f5df96;
+  --color-paddy-300: #eecb5e;
+  --color-paddy-400: #e6b435;
+  --color-paddy-500: #d99a22;
+  --color-paddy-600: #bd771b;
+  --color-paddy-700: #98581b;
+  --color-paddy-800: #7d481d;
+  --color-paddy-900: #683c1e;
 
-  --color-earth-50: #fdf8f0;
-  --color-earth-100: #f5e8d3;
-  --color-earth-200: #ebd1a7;
-  --color-earth-300: #d9b37a;
-  --color-earth-400: #c99352;
-  --color-earth-500: #b8752f;
-  --color-earth-600: #9a5e22;
-  --color-earth-700: #7c4a1a;
-  --color-earth-800: #5e3714;
-  --color-earth-900: #40250e;
-
-  --color-cream: #faf6ef;
-  --color-charcoal: #2d3436;
-  --color-dark-green: #1a4a1a;
+  --color-cream: #faf7ef;
+  --color-sand: #f1ebdd;
+  --color-ink: #1c2b21;
 }
 
 * {
   box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
 }
 
 html {
@@ -58,20 +53,62 @@ html {
 
 body {
   font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
-  background-color: #faf6ef;
-  color: #2d3436;
-  line-height: 1.6;
-  overflow-x: hidden;
+  background-color: #faf7ef;
+  color: #1c2b21;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
 .font-tamil {
   font-family: 'Noto Sans Tamil', 'Inter', sans-serif;
 }
 
-/* Section dividers */
-.divider-wave {
-  overflow: hidden;
-  line-height: 0;
+.font-display {
+  font-family: 'Fraunces', 'Noto Sans Tamil', serif;
+}
+
+::selection {
+  background: #e6b435;
+  color: #122612;
+}
+
+/* ── Keyframes ─────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float-y-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-float {
+  animation: float-y 5s ease-in-out infinite;
+}
+.animate-float-soft {
+  animation: float-y-soft 6s ease-in-out infinite;
+}
+.animate-sway {
+  animation: sway 7s ease-in-out infinite;
+  transform-origin: bottom center;
 }
 
 /* Smooth image loading */
@@ -85,21 +122,23 @@ img {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f0faf0;
+  background: #f1ebdd;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2da82d;
+  background: #82bc76;
   border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5ea051;
 }
 
 /* Focus styles for accessibility */
 :focus-visible {
-  outline: 2px solid #2da82d;
+  outline: 2px solid #47813d;
   outline-offset: 2px;
 }
 
-/* Video container */
 video:focus {
   outline: none;
 }

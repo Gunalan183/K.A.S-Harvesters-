@@ -27,30 +27,22 @@ export const NAV_LINKS = [
   { label: 'Contact', labelTa: 'தொடர்பு', href: '#contact' },
 ];
 
-export const IMAGES = {
-  hero: '/images/kartar-harvester.jpg',
-  harvester1: '/images/karthar-01.jpeg',
-  harvesterInPlace: '/images/karthar-in-place.jpeg',
-  harvesterLorry1: '/images/karthar-with-lorry-02.jpeg',
-  harvesterLorry2: '/images/karthar-with-lorry-03.jpeg',
-  harvesterLorry3: '/images/karthar-with-lorry.jpeg',
-  harvesterOwners1: '/images/karthar-with-owners-02.jpeg',
-  harvesterOwners2: '/images/karthar-with-owners-03.jpeg',
-  harvesterOwners3: '/images/karthar-with-owners.jpeg',
-  lorry1: '/images/lorry-01.jpeg',
-  lorry2: '/images/lorry-02.jpeg',
-  lorry3: '/images/lorry-03.jpeg',
-  lorry4: '/images/lorry-04.jpeg',
-  lorry5: '/images/lorry-05.jpeg',
-  lorry6: '/images/lorry-06.jpeg',
-  lorry7: '/images/lorry-07.jpeg',
-  lorry8: '/images/lorry-08.jpeg',
-  lorry9: '/images/lorry-09.jpeg',
-  tractorLorry1: '/images/tractor-karthar-lorry-02.jpeg',
-  tractorLorry2: '/images/tractor-karthar-lorry.jpeg',
-  tractor: '/images/tractor.jpeg',
-  tractorWheels: '/images/tractor-kg-wheels.jpeg',
-};
+export const MARQUEE_ITEMS = [
+  'கம்பைன் அறுவடை சேவை',
+  'Combine Harvesting',
+  'டிராக்டர் சேவைகள்',
+  'Tractor Services',
+  'விவசாய போக்குவரத்து',
+  'Agricultural Transport',
+  'Kartar 4000',
+  '24/7 சேவை',
+];
+
+export const STATS = [
+  { value: 'Kartar 4000', labelTa: 'காம்பைன் இயந்திரம்', labelEn: 'Combine Harvester' },
+  { value: 'Cuddalore', labelTa: 'மாவட்டம்', labelEn: 'District Served' },
+  { value: '24/7', labelTa: 'சேவை', labelEn: 'Always Available' },
+];
 
 export const VIDEOS = [
   {
@@ -77,31 +69,6 @@ export const VIDEOS = [
     descTa: 'எங்கள் அனைத்து இயந்திரங்களும் பணியில்.',
     poster: '/images/tractor-karthar-lorry.jpeg',
   },
-];
-
-export const GALLERY_ITEMS = [
-  { src: '/images/kartar-harvester.jpg',       alt: 'K.A.S Harvesters Kartar 4000 Combine Harvester',    category: 'harvester', caption: 'Kartar 4000 Combine Harvester' },
-  { src: '/images/karthar-01.jpeg',             alt: 'Kartar Harvester close view',                        category: 'harvester', caption: 'கார்டார் ஹார்வெஸ்டர்' },
-  { src: '/images/karthar-in-place.jpeg',       alt: 'Kartar Harvester in field',                          category: 'harvester', caption: 'வயலில் ஹார்வெஸ்டர்' },
-  { src: '/images/karthar-with-lorry-02.jpeg',  alt: 'K.A.S Harvesters combine harvester with lorry',      category: 'harvester', caption: 'Harvester & Lorry' },
-  { src: '/images/karthar-with-lorry-03.jpeg',  alt: 'Harvester with transport lorry',                     category: 'harvester', caption: 'இயந்திரம் மற்றும் லாரி' },
-  { src: '/images/karthar-with-lorry.jpeg',     alt: 'Kartar harvester loaded on lorry',                   category: 'harvester', caption: 'Harvester on Transport' },
-  { src: '/images/karthar-with-owners-02.jpeg', alt: 'K.A.S Harvesters owner with harvester',              category: 'harvester', caption: 'உரிமையாளருடன் இயந்திரம்' },
-  { src: '/images/karthar-with-owners-03.jpeg', alt: 'Owner with Kartar harvester',                        category: 'harvester', caption: 'Harvester with Owners' },
-  { src: '/images/karthar-with-owners.jpeg',    alt: 'KAS Harvesters team with harvester',                 category: 'harvester', caption: 'Our Team' },
-  { src: '/images/tractor.jpeg',                alt: 'K.A.S Harvesters Tractor',                           category: 'tractor',   caption: 'எங்கள் டிராக்டர்' },
-  { src: '/images/tractor-kg-wheels.jpeg',      alt: 'Tractor with KG wheels',                             category: 'tractor',   caption: 'Tractor - KG Wheels' },
-  { src: '/images/tractor-karthar-lorry.jpeg',  alt: 'Tractor, harvester and lorry',                       category: 'tractor',   caption: 'எங்கள் இயந்திர கூட்டணி' },
-  { src: '/images/tractor-karthar-lorry-02.jpeg',alt:'Full fleet - tractor harvester lorry',               category: 'tractor',   caption: 'Full Fleet' },
-  { src: '/images/lorry-01.jpeg',               alt: 'K.A.S Harvesters transport lorry',                   category: 'lorry',     caption: 'எங்கள் லாரி' },
-  { src: '/images/lorry-02.jpeg',               alt: 'Transport lorry side view',                          category: 'lorry',     caption: 'Transport Lorry' },
-  { src: '/images/lorry-03.jpeg',               alt: 'Lorry for machinery transport',                      category: 'lorry',     caption: 'Machinery Transport' },
-  { src: '/images/lorry-04.jpeg',               alt: 'Lorry 04',                                           category: 'lorry',     caption: 'லாரி சேவை' },
-  { src: '/images/lorry-05.jpeg',               alt: 'Lorry 05',                                           category: 'lorry',     caption: 'லாரி' },
-  { src: '/images/lorry-06.jpeg',               alt: 'Lorry 06',                                           category: 'lorry',     caption: 'Transport' },
-  { src: '/images/lorry-07.jpeg',               alt: 'Lorry 07',                                           category: 'lorry',     caption: 'Lorry 07' },
-  { src: '/images/lorry-08.jpeg',               alt: 'Lorry 08',                                           category: 'lorry',     caption: 'Lorry 08' },
-  { src: '/images/lorry-09.jpeg',               alt: 'Lorry 09',                                           category: 'lorry',     caption: 'Lorry 09' },
 ];
 
 export const FAQS = [

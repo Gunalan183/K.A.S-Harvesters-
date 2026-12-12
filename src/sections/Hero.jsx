@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { Phone, MapPin } from 'lucide-react';
-import { BUSINESS } from '../data/constants';
+import { Phone, MapPin, Wheat, Tractor, Truck, ShieldCheck } from 'lucide-react';
+import { BUSINESS, MARQUEE_ITEMS, STATS } from '../data/constants';
 
 function WaIcon({ size = 16 }) {
   return (
@@ -10,336 +10,219 @@ function WaIcon({ size = 16 }) {
   );
 }
 
-/* ── Trust bar — desktop only ────────────────────────────── */
-const TRUST = [
-  {
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="#1a5c2a" strokeWidth="1.8" className="w-7 h-7 shrink-0"><rect x="2" y="12" width="20" height="8" rx="2" /><path d="M6 12V9a6 6 0 0 1 12 0v3" /><circle cx="8" cy="18" r="2" /><circle cx="16" cy="18" r="2" /><path d="M2 15h20" /></svg>,
-    ta: 'நவீன இயந்திரங்கள்', en: 'Modern Machinery',
-  },
-  {
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="#1a5c2a" strokeWidth="1.8" className="w-7 h-7 shrink-0"><path d="M12 22C6.5 22 2 17.5 2 12S6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z" /><path d="M8 12l3 3 5-5" /></svg>,
-    ta: 'நம்பிக்கையான சேவை', en: 'Reliable Service',
-  },
-  {
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="#1a5c2a" strokeWidth="1.8" className="w-7 h-7 shrink-0"><circle cx="9" cy="7" r="3" /><path d="M3 21v-1a6 6 0 0 1 6-6h0a6 6 0 0 1 6 6v1" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-1a4 4 0 0 0-3-3.85" /></svg>,
-    ta: 'விவசாயி முன்னுரிமை', en: 'Farmer Focused',
-  },
-  {
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="#1a5c2a" strokeWidth="1.8" className="w-7 h-7 shrink-0"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>,
-    ta: 'கடலூர் மற்றும் சுற்றுவட்டார பகுதிகளில் சேவை', en: 'Serving Cuddalore & Nearby Areas',
-  },
-];
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  show: (d = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: d, duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden" style={{ paddingTop: '64px' }}>
-
-      {/* ════════════ BACKGROUND IMAGES ════════════ */}
-      <div className="absolute inset-0 z-0">
-        {/* Mobile BG */}
-        <img src="/images/BG_for_mobile_device.png" alt="" aria-hidden="true" fetchpriority="high"
-          className="block md:hidden w-full h-full object-cover object-center" />
-        {/* Desktop BG */}
-        <img src="/images/hero-bg.png" alt="" aria-hidden="true" fetchpriority="high"
-          className="hidden md:block w-full h-full object-cover object-center" />
-        {/* Desktop tint only */}
-        <div className="hidden md:block absolute inset-0"
-          style={{ background: 'linear-gradient(to right,rgba(0,0,0,0.28) 0%,rgba(0,0,0,0.12) 55%,rgba(0,0,0,0) 100%)' }} />
+    <section id="home" className="relative overflow-hidden bg-cream">
+      {/* ── Soft background decoration ── */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-field-100/60 blur-3xl" />
+        <div className="absolute top-1/3 -left-40 w-[420px] h-[420px] rounded-full bg-paddy-100/50 blur-3xl" />
+        <div
+          className="absolute inset-0 opacity-[0.35]"
+          style={{
+            backgroundImage: 'radial-gradient(#d3e8cc 1px, transparent 1px)',
+            backgroundSize: '26px 26px',
+          }}
+        />
       </div>
 
-      {/* ════════════════════════════════════════════
-          MOBILE LAYOUT  (below md)
-      ════════════════════════════════════════════ */}
-      <div className="relative z-10 md:hidden flex flex-col min-h-[calc(100svh-64px)]">
+      {/* ── Main content ── */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 md:pt-32 pb-14 lg:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
 
-        {/* Floating Tagline Capsule */}
-        <div className="px-4 pt-4 flex justify-center">
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#1a5c2a] to-[#0b3a1c] border border-[#FAB818]/30 shadow-lg text-center"
-          >
-            <span className="text-amber-400 text-[10px] animate-pulse">🌾</span>
-            <span className="font-tamil font-bold text-white text-[10px] min-[360px]:text-[11px] leading-tight tracking-wide whitespace-nowrap">
-              விவசாயத்திற்கு துணையாக... அறுவடையில் முன்னோடியாக!
-            </span>
-          </motion.div>
-        </div>
-
-        {/* Main content — text at top, spacer pushing buttons to bottom */}
-        <div className="flex-1 flex flex-col px-5 pt-3 pb-4">
-
-          {/* Text block grouped right below tagline capsule */}
-          <div className="flex flex-col items-center text-center mt-1">
-            {/* Brand heading */}
-            <motion.h1
-              initial={{ opacity: 0, y: -15 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
-              className="font-black leading-none tracking-tight mb-2 text-center"
-              style={{ fontSize: 'clamp(2.4rem, 11vw, 3.2rem)', fontFamily: "'IBM Plex Serif', serif" }}
+          {/* ── Left: copy ── */}
+          <div className="lg:col-span-6 xl:col-span-6">
+            <motion.div
+              variants={fadeUp} initial="hidden" animate="show" custom={0.05}
+              className="inline-flex items-center gap-2 bg-white border border-field-200 text-field-700 text-xs font-bold px-4 py-1.5 rounded-full mb-6 shadow-sm"
             >
-              <span className="text-[#0B3A1C]">K.A.S</span>
+              <Wheat size={13} className="text-paddy-500" />
+              <span className="font-tamil">சிதம்பரம் • கடலூர் • தமிழ்நாடு</span>
+            </motion.div>
+
+            <motion.h1
+              variants={fadeUp} initial="hidden" animate="show" custom={0.12}
+              className="font-tamil font-black text-field-950 leading-[1.12] tracking-tight"
+              style={{ fontSize: 'clamp(2.1rem, 6vw, 3.6rem)' }}
+            >
+              விவசாயிகளின்
               <br />
-              <span className="text-[#FAB818] drop-shadow-sm">HARVESTERS</span>
+              நம்பிக்கையான{' '}
+              <span className="relative inline-block text-field-700">
+                அறுவடை சேவை
+                <svg viewBox="0 0 300 14" className="absolute -bottom-1 left-0 w-full h-3 text-paddy-400" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M2 10 C 60 2, 140 2, 298 8" stroke="currentColor" strokeWidth="5" strokeLinecap="round" fill="none" />
+                </svg>
+              </span>
             </motion.h1>
 
-            {/* Tamil heading */}
             <motion.p
-              initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.4 }}
-              className="font-tamil font-extrabold text-[#0d3d1c] leading-snug mb-5 text-center px-4"
-              style={{ fontSize: 'clamp(0.95rem, 4.5vw, 1.15rem)' }}
+              variants={fadeUp} initial="hidden" animate="show" custom={0.2}
+              className="font-display italic text-field-800/80 text-lg md:text-xl mt-4 mb-1"
             >
-              விவசாயிகளின் நம்பிக்கையான அறுவடை சேவை
+              {BUSINESS.taglineEn}
             </motion.p>
 
-            {/* Tagline pill */}
+            <motion.p
+              variants={fadeUp} initial="hidden" animate="show" custom={0.26}
+              className="font-tamil text-ink/60 text-sm md:text-[15px] max-w-md mb-8 leading-relaxed"
+            >
+              K.A.S Harvesters — combining modern machinery with trusted local service for paddy farmers across Chidambaram & Cuddalore district.
+            </motion.p>
+
+            {/* CTAs */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3, duration: 0.35 }}
-              className="w-full flex justify-center"
+              variants={fadeUp} initial="hidden" animate="show" custom={0.32}
+              className="flex flex-wrap items-center gap-3 mb-10"
             >
-              <div
-                className="inline-flex items-center justify-center py-2 px-5 rounded-full shadow-md"
-                style={{ background: '#1a5c2a' }}
+              <a
+                href={BUSINESS.phoneLink}
+                className="group flex items-center gap-2.5 bg-field-800 hover:bg-field-700 text-white font-bold text-sm pl-3 pr-6 py-3 rounded-full transition-all duration-300 hover:shadow-xl hover:shadow-field-800/25 hover:-translate-y-0.5"
               >
-                <span
-                  className="font-tamil font-black italic text-[#FAD02C] text-center whitespace-nowrap"
-                  style={{ fontSize: 'clamp(0.78rem, 3.5vw, 0.9rem)' }}
-                >
-                  உங்கள் வயல்... எங்கள் பொறுப்பு!
+                <span className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center group-hover:bg-paddy-400 group-hover:text-field-950 transition-colors">
+                  <Phone size={16} />
                 </span>
-              </div>
+                இன்றே அழைக்கவும்
+              </a>
+              <a
+                href={BUSINESS.whatsapp}
+                target="_blank" rel="noopener noreferrer"
+                className="group flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebd56] text-white font-bold text-sm pl-3 pr-6 py-3 rounded-full transition-all duration-300 hover:shadow-xl hover:shadow-emerald-500/25 hover:-translate-y-0.5"
+              >
+                <span className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center">
+                  <WaIcon size={16} />
+                </span>
+                WhatsApp அனுப்பு
+              </a>
+              <a
+                href={BUSINESS.mapsUrl}
+                target="_blank" rel="noopener noreferrer"
+                className="flex items-center gap-2 bg-white hover:bg-field-50 border border-field-200 text-field-800 font-bold text-sm px-5 py-3 rounded-full transition-all duration-300 hover:-translate-y-0.5"
+              >
+                <MapPin size={15} className="text-paddy-600" />
+                வழிகளைப் பெறுங்கள்
+              </a>
             </motion.div>
-          </div>
 
-          {/* Spacer to push buttons and trust bar to the bottom */}
-          <div className="min-h-[250px] flex-grow" />
-
-          {/* ── CTA buttons — horizontal row, pinned at bottom of BG ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.44, duration: 0.4 }}
-            className="flex flex-row gap-2 mt-auto"
-          >
-            {/* Call Now */}
-            <a
-              href={BUSINESS.phoneLink}
-              className="flex-1 flex flex-col items-center justify-center gap-1 bg-[#0d3d1c] hover:bg-[#0a2e15] active:scale-[0.97] text-white py-2.5 px-2 rounded-2xl shadow-lg transition-all"
+            {/* Mini stats */}
+            <motion.div
+              variants={fadeUp} initial="hidden" animate="show" custom={0.4}
+              className="grid grid-cols-3 gap-4 max-w-md"
             >
-              <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
-                <Phone size={14} />
-              </span>
-              <span className="flex flex-col items-center leading-none">
-                <span className="font-tamil text-[8px] text-green-200 mb-[2px]">இன்றே அழைக்கவும்</span>
-                <span className="font-bold text-[11px]">Call Now</span>
-              </span>
-            </a>
-
-            {/* WhatsApp */}
-            <a
-              href={BUSINESS.whatsapp}
-              target="_blank" rel="noopener noreferrer"
-              className="flex-1 flex flex-col items-center justify-center gap-1 bg-[#25D366] hover:bg-[#1db954] active:scale-[0.97] text-white py-2.5 px-2 rounded-2xl shadow-lg transition-all"
-            >
-              <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
-                <WaIcon size={14} />
-              </span>
-              <span className="flex flex-col items-center leading-none">
-                <span className="font-tamil text-[8px] text-green-100 mb-[2px]">WhatsApp தொடர்பு</span>
-                <span className="font-bold text-[11px]">WhatsApp</span>
-              </span>
-            </a>
-
-            {/* Get Directions */}
-            <a
-              href={BUSINESS.mapsUrl}
-              target="_blank" rel="noopener noreferrer"
-              className="flex-1 flex flex-col items-center justify-center gap-1 bg-white hover:bg-gray-50 active:scale-[0.97] text-gray-800 border border-gray-200 py-2.5 px-2 rounded-2xl shadow-md transition-all"
-            >
-              <span className="w-8 h-8 rounded-full bg-green-50 border border-green-200 flex items-center justify-center shrink-0">
-                <MapPin size={14} className="text-green-700" />
-              </span>
-              <span className="flex flex-col items-center leading-none">
-                <span className="font-tamil text-[8px] text-gray-400 mb-[2px]">இருப்பிடம்</span>
-                <span className="font-bold text-[11px]">Get Directions</span>
-              </span>
-            </a>
-          </motion.div>
-        </div>
-
-        {/* Curve & Trust bar — mobile layout */}
-        <div className="relative mt-auto">
-          <div className="overflow-hidden leading-none">
-            <svg
-              viewBox="0 0 1440 24"
-              preserveAspectRatio="none"
-              className="w-full block h-6"
-              aria-hidden="true"
-            >
-              <path
-                d="M0,24 L0,12 C180,24 360,0 540,10 C720,20 900,1 1080,13 C1260,24 1380,4 1440,12 L1440,24 Z"
-                fill="white"
-              />
-            </svg>
-          </div>
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.4 }}
-            className="bg-white px-4 pb-6 pt-2 shadow-inner"
-          >
-            <div className="grid grid-cols-2 gap-2.5 max-w-sm mx-auto">
-              {TRUST.map((item, i) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-2 p-2 bg-[#f0faf0] border border-[#d8f3d8] rounded-xl"
-                >
-                  <div className="shrink-0 w-6 h-6 flex items-center justify-center [&>svg]:w-5 [&>svg]:h-5">
-                    {item.icon}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-tamil font-bold text-green-950 text-[10px] leading-tight break-words">
-                      {item.ta}
-                    </p>
-                    <p className="text-gray-500 text-[8px] leading-tight mt-0.5 break-words">
-                      {item.en}
-                    </p>
-                  </div>
+              {STATS.map((s) => (
+                <div key={s.value} className="border-l-2 border-paddy-400 pl-3">
+                  <p className="font-display font-semibold text-field-900 text-lg md:text-xl leading-tight">{s.value}</p>
+                  <p className="font-tamil text-[11px] text-ink/55 leading-tight mt-0.5">{s.labelTa}</p>
+                  <p className="text-[10px] text-ink/40 uppercase tracking-wide">{s.labelEn}</p>
                 </div>
               ))}
-            </div>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* ════════════════════════════════════════════
-          DESKTOP LAYOUT  (md and above)
-      ════════════════════════════════════════════ */}
-      <div className="hidden md:block relative z-10">
-
-        {/* Top tagline strip */}
-        <motion.div
-          initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}
-          className="py-1.5 px-5 flex items-center gap-2"
-        >
-          <span className="text-green-300 text-sm">🌿</span>
-          <span className="font-tamil font-semibold text-white drop-shadow text-sm">
-            விவசாயத்திற்கு துணையாக... அறுவடையில் முன்னோடியாக!
-          </span>
-        </motion.div>
-
-        {/* Main content */}
-        <div className="max-w-[1280px] mx-auto px-10 lg:px-14 py-10 lg:py-12">
-          <div className="max-w-lg">
-
-            <motion.h1
-              initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
-              className="font-black leading-none tracking-tight mb-2"
-              style={{ fontSize: 'clamp(2.2rem, 5.5vw, 3.6rem)', fontFamily: "'IBM Plex Serif', serif" }}
-            >
-              <span className="text-[#1a5c2a]">K.A.S</span>
-              <br />
-              <span className="text-[#0d3d1c]">HARVESTERS</span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2, duration: 0.45 }}
-              className="font-tamil font-extrabold text-[#0d3d1c] leading-snug mb-1"
-              style={{ fontSize: 'clamp(0.95rem, 2.1vw, 1.3rem)' }}
-            >
-              விவசாயிகளின் நம்பிக்கையான அறுவடை சேவை
-            </motion.p>
-
-            <motion.p
-              initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.28, duration: 0.4 }}
-              className="font-medium text-gray-700 leading-snug mb-3"
-              style={{ fontSize: 'clamp(0.75rem, 1.3vw, 0.88rem)' }}
-            >
-              Professional Combine Harvesting &amp; Agricultural Machinery Services
-            </motion.p>
-
-            {/* Desktop tagline — brush stroke */}
-            <motion.div
-              initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.38 }}
-              className="relative inline-block mb-5"
-            >
-              <svg viewBox="0 0 340 52" className="absolute inset-0 w-full h-full" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M8,38 C2,34 0,26 4,20 C6,14 14,10 28,8 C60,4 100,2 148,3 C196,4 242,5 278,6 C304,7 324,8 334,14 C340,18 340,26 336,33 C332,40 322,44 304,46 C276,49 234,50 186,50 C138,50 90,49 52,47 C30,46 12,44 8,38 Z" fill="#0d5c45" />
-              </svg>
-              <span className="relative z-10 font-tamil font-black italic text-[#FAD02C] px-8 py-2 block text-center whitespace-nowrap"
-                style={{ fontSize: 'clamp(0.82rem, 1.6vw, 1rem)' }}>
-                உங்கள் வயல்... எங்கள் பொறுப்பு!
-              </span>
-            </motion.div>
-
-            {/* Desktop CTA buttons — inline */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.42, duration: 0.38 }}
-              className="flex flex-wrap gap-2.5"
-            >
-              <a href={BUSINESS.phoneLink}
-                className="flex items-center gap-2 bg-[#0d3d1c] hover:bg-[#0a2e15] active:scale-95 text-white pl-2.5 pr-4 py-2 rounded-full shadow-md transition-all">
-                <span className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center shrink-0"><Phone size={13} /></span>
-                <span className="flex flex-col leading-none">
-                  <span className="font-tamil text-[9px] text-green-200 mb-[2px]">இன்றே அழைக்கவும்</span>
-                  <span className="font-bold text-xs">Call Now</span>
-                </span>
-              </a>
-              <a href={BUSINESS.whatsapp} target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-[#25D366] hover:bg-[#1db954] active:scale-95 text-white pl-2.5 pr-4 py-2 rounded-full shadow-md transition-all">
-                <span className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center shrink-0"><WaIcon size={13} /></span>
-                <span className="flex flex-col leading-none">
-                  <span className="font-tamil text-[9px] text-green-100 mb-[2px]">WhatsApp மூலம் தொடர்பு</span>
-                  <span className="font-bold text-xs">WhatsApp</span>
-                </span>
-              </a>
-              <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-white hover:bg-gray-50 active:scale-95 text-gray-800 border border-gray-300 pl-2.5 pr-4 py-2 rounded-full shadow-sm transition-all">
-                <span className="w-7 h-7 rounded-full bg-green-50 border border-green-200 flex items-center justify-center shrink-0"><MapPin size={13} className="text-green-700" /></span>
-                <span className="flex flex-col leading-none">
-                  <span className="font-tamil text-[9px] text-gray-400 mb-[2px]">இருப்பிடத்தை பார்க்க</span>
-                  <span className="font-bold text-xs">Get Directions</span>
-                </span>
-              </a>
             </motion.div>
           </div>
-        </div>
 
-        {/* Trust bar — desktop only */}
-        <div className="relative">
-          <div className="overflow-hidden leading-none">
-            <svg viewBox="0 0 1440 32" preserveAspectRatio="none" className="w-full block" style={{ height: '32px' }} aria-hidden="true">
-              <path d="M0,32 L0,16 C180,32 360,0 540,14 C720,28 900,2 1080,18 C1260,32 1380,6 1440,16 L1440,32 Z" fill="white" />
-            </svg>
-          </div>
-          <motion.div
-            initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, duration: 0.4 }}
-            className="bg-white shadow-md"
-          >
-            <div className="max-w-[1280px] mx-auto px-4 lg:px-12">
-              <div className="grid grid-cols-4 divide-x divide-gray-100">
-                {TRUST.map((item, i) => (
-                  <div key={i} className="flex items-center gap-2.5 px-5 py-3">
-                    {item.icon}
-                    <div className="min-w-0">
-                      <p className="font-tamil font-bold text-green-900 text-xs leading-tight">{item.ta}</p>
-                      <p className="text-gray-400 text-[10px] leading-tight">{item.en}</p>
-                    </div>
-                  </div>
-                ))}
+          {/* ── Right: hero image ── */}
+          <div className="lg:col-span-6 xl:col-span-6 relative">
+            <motion.div
+              initial={{ opacity: 0, y: 40, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ delay: 0.25, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="relative"
+            >
+              {/* Arch-shaped image frame */}
+              <div className="relative rounded-t-[180px] rounded-b-[2.5rem] overflow-hidden shadow-2xl shadow-field-950/20 border-4 border-white">
+                <img
+                  src="/images/karthar-hero.png"
+                  alt="K.A.S Harvesters Kartar 4000 Combine Harvester"
+                  fetchPriority="high"
+                  className="w-full h-[380px] md:h-[460px] lg:h-[520px] object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-field-950/25 via-transparent to-transparent" />
               </div>
-            </div>
-          </motion.div>
+
+              {/* Floating badge — machine */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.7, duration: 0.5 }}
+                className="absolute -left-3 md:-left-8 top-16 animate-float"
+              >
+                <div className="bg-white/95 backdrop-blur rounded-2xl shadow-lg shadow-field-950/10 px-4 py-3 flex items-center gap-3 border border-field-100">
+                  <div className="w-10 h-10 rounded-xl bg-field-100 flex items-center justify-center text-field-700">
+                    <Tractor size={20} />
+                  </div>
+                  <div>
+                    <p className="font-bold text-field-950 text-sm leading-tight">Kartar 4000</p>
+                    <p className="font-tamil text-[11px] text-ink/55">காம்பைன் ஹார்வெஸ்டர்</p>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Floating badge — trust */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.85, duration: 0.5 }}
+                className="absolute -right-2 md:-right-6 bottom-20 animate-float-soft"
+              >
+                <div className="bg-field-950/95 backdrop-blur rounded-2xl shadow-lg px-4 py-3 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-paddy-400/20 flex items-center justify-center text-paddy-300">
+                    <ShieldCheck size={20} />
+                  </div>
+                  <div>
+                    <p className="font-tamil font-bold text-white text-sm leading-tight">விவசாயி நம்பிக்கை</p>
+                    <p className="text-[10px] text-field-200/80 uppercase tracking-wide">Trusted by Farmers</p>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Floating badge — transport */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1, duration: 0.5 }}
+                className="absolute -left-1 md:-left-10 bottom-8 animate-float"
+                style={{ animationDelay: '1.2s' }}
+              >
+                <div className="bg-white/95 backdrop-blur rounded-2xl shadow-lg shadow-field-950/10 px-4 py-3 flex items-center gap-3 border border-field-100">
+                  <div className="w-10 h-10 rounded-xl bg-paddy-100 flex items-center justify-center text-paddy-700">
+                    <Truck size={20} />
+                  </div>
+                  <div>
+                    <p className="font-bold text-field-950 text-sm leading-tight">Transport Ready</p>
+                    <p className="font-tamil text-[11px] text-ink/55">லாரி வசதி</p>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          </div>
         </div>
       </div>
 
+      {/* ── Marquee strip ── */}
+      <div className="relative border-y border-field-200/70 bg-white/70 backdrop-blur-sm py-3.5 overflow-hidden">
+        <div className="flex w-max animate-marquee">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex items-center shrink-0" aria-hidden={copy === 1}>
+              {MARQUEE_ITEMS.map((item, i) => (
+                <span key={`${copy}-${i}`} className="flex items-center gap-6 px-6">
+                  <span className={`font-tamil font-bold text-sm ${i % 2 === 0 ? 'text-field-800' : 'text-ink/50'}`}>
+                    {item}
+                  </span>
+                  <Wheat size={13} className="text-paddy-500 shrink-0" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

@@ -10,40 +10,9 @@ import Gallery from './sections/Gallery';
 import About from './sections/About';
 import FAQ from './sections/FAQ';
 
-// Section dividers
-function GreenDivider() {
-  return (
-    <div className="w-full overflow-hidden leading-none bg-white">
-      <svg
-        viewBox="0 0 1440 40"
-        preserveAspectRatio="none"
-        className="w-full h-10 fill-green-950"
-        aria-hidden="true"
-      >
-        <path d="M0,20 C360,40 1080,0 1440,20 L1440,40 L0,40 Z" />
-      </svg>
-    </div>
-  );
-}
-
-function WheatDivider({ fromDark }) {
-  return (
-    <div className={`w-full overflow-hidden leading-none ${fromDark ? 'bg-green-950' : 'bg-white'}`}>
-      <svg
-        viewBox="0 0 1440 40"
-        preserveAspectRatio="none"
-        className={`w-full h-10 ${fromDark ? 'fill-white' : 'fill-green-950'}`}
-        aria-hidden="true"
-      >
-        <path d="M0,0 C480,40 960,0 1440,30 L1440,40 L0,40 Z" />
-      </svg>
-    </div>
-  );
-}
-
 export default function App() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-hidden w-full">
       <Navbar />
 
       <main>

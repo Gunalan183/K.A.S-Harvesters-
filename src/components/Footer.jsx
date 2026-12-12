@@ -1,28 +1,27 @@
 import { Phone, MapPin, MessageCircle } from 'lucide-react';
 import { BUSINESS, NAV_LINKS } from '../data/constants';
 
-/* Social icon SVGs not available in this lucide-react version */
 function FacebookIcon() {
   return (
     <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
     </svg>
   );
 }
 function YoutubeIcon() {
   return (
     <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
-      <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#dc2626"/>
+      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+      <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#d99a22" />
     </svg>
   );
 }
 function InstagramIcon() {
   return (
     <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-      <path fill="#e11d48" d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" strokeWidth="2"/>
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path fill="#e6b435" d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" strokeWidth="2" />
     </svg>
   );
 }
@@ -34,21 +33,19 @@ export default function Footer() {
       const offset = 100;
       const bodyRect = document.body.getBoundingClientRect().top;
       const elementRect = el.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
+      const offsetPosition = elementRect - bodyRect - offset;
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
     }
   };
 
   return (
-    <footer className="bg-[#0B3A1C] text-white relative overflow-hidden">
+    <footer className="bg-field-950 text-white relative overflow-hidden">
+      {/* top gold hairline */}
+      <div className="h-1 bg-gradient-to-r from-paddy-600 via-paddy-400 to-paddy-600" />
 
-      {/* Decorative Golden Wheat Stalks at Bottom Right */}
-      <div className="absolute right-0 bottom-0 w-48 h-48 opacity-15 pointer-events-none hidden md:block text-[#FAB818]">
+      {/* decorative wheat */}
+      <div className="absolute right-0 bottom-0 w-56 h-56 opacity-10 pointer-events-none hidden md:block text-paddy-400">
         <svg viewBox="0 0 100 100" className="w-full h-full fill-current">
           <path d="M10 90 C 20 80, 40 50, 70 20 C 75 15, 80 10, 85 5 C 80 12, 75 25, 76 30 C 77 35, 60 60, 10 90 Z" />
           <path d="M25 80 C 35 68, 55 42, 60 38 C 65 34, 70 30, 75 28 C 70 32, 62 46, 52 56 C 42 66, 25 80, 25 80 Z" />
@@ -56,44 +53,41 @@ export default function Footer() {
         </svg>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
-        {/* Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-
-          {/* Column 1: Brand Info */}
+          {/* Brand */}
           <div>
-            <div className="flex items-center gap-2.5 mb-4">
+            <div className="flex items-center gap-3 mb-5">
               <img
                 src="/Logo/K.A.S Logo.png"
                 alt="K.A.S Harvesters Logo"
-                className="h-12 w-auto object-contain shrink-0"
+                className="h-12 w-auto object-contain"
               />
-              <div className="leading-none text-left">
-                <div className="font-sans font-black text-white text-lg tracking-tight">K.A.S</div>
-                <div className="font-sans font-black text-white text-lg tracking-tight -mt-1">HARVESTERS</div>
+              <div className="leading-none">
+                <div className="font-black text-white text-lg tracking-tight">K.A.S</div>
+                <div className="font-black text-paddy-400 text-lg tracking-tight">HARVESTERS</div>
               </div>
             </div>
-
-            <p className="font-tamil text-xs md:text-sm text-green-100 mb-6 leading-relaxed text-left">
+            <p className="font-tamil text-sm text-field-200/70 leading-relaxed mb-6">
               விவசாயிகளின் நம்பிக்கையான அறுவடை சேவை.
             </p>
-
-            {/* Social Icons row matching mockup */}
             <div className="flex items-center gap-3">
               <a
                 href="https://facebook.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white hover:opacity-85 transition-opacity"
+                aria-label="Facebook"
+                className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center hover:scale-110 transition-transform"
               >
-              <FacebookIcon />
+                <FacebookIcon />
               </a>
               <a
                 href={BUSINESS.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-[#25D366] flex items-center justify-center text-white hover:opacity-85 transition-opacity"
+                aria-label="WhatsApp"
+                className="w-9 h-9 rounded-full bg-[#25D366] flex items-center justify-center hover:scale-110 transition-transform"
               >
                 <MessageCircle size={16} fill="white" />
               </a>
@@ -101,34 +95,36 @@ export default function Footer() {
                 href="https://youtube.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center text-white hover:opacity-85 transition-opacity"
+                aria-label="YouTube"
+                className="w-9 h-9 rounded-full bg-red-600 flex items-center justify-center hover:scale-110 transition-transform"
               >
-              <YoutubeIcon />
+                <YoutubeIcon />
               </a>
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 flex items-center justify-center text-white hover:opacity-85 transition-opacity"
+                aria-label="Instagram"
+                className="w-9 h-9 rounded-full bg-gradient-to-tr from-paddy-500 via-paddy-600 to-field-800 flex items-center justify-center hover:scale-110 transition-transform"
               >
-              <InstagramIcon />
+                <InstagramIcon />
               </a>
             </div>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div className="text-left">
-            <h3 className="font-sans font-bold text-white mb-4 text-base tracking-wide uppercase">
+          {/* Quick links */}
+          <div>
+            <h3 className="font-sans font-bold text-white mb-5 text-sm uppercase tracking-[0.15em]">
               Quick Links
             </h3>
-            <ul className="space-y-2.5 font-tamil text-xs md:text-sm text-green-200">
+            <ul className="space-y-2.5 font-tamil text-sm text-field-200/70">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <button
                     onClick={() => handleNav(link.href)}
-                    className="hover:text-[#FAB818] transition-colors flex items-center gap-1.5"
+                    className="hover:text-paddy-300 transition-colors flex items-center gap-2 group"
                   >
-                    <span>•</span>
+                    <span className="w-1 h-1 rounded-full bg-paddy-500 group-hover:w-4 transition-all duration-300" />
                     <span>{link.labelTa}</span>
                   </button>
                 </li>
@@ -136,71 +132,69 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Contact Info */}
-          <div className="text-left font-tamil">
-            <h3 className="font-sans font-bold text-white mb-4 text-base tracking-wide uppercase">
+          {/* Contact */}
+          <div className="font-tamil">
+            <h3 className="font-sans font-bold text-white mb-5 text-sm uppercase tracking-[0.15em]">
               Contact Info
             </h3>
-            <div className="space-y-3.5 text-xs md:text-sm text-green-200">
+            <div className="space-y-3.5 text-sm text-field-200/70">
               <a
                 href={BUSINESS.phoneLink}
-                className="flex items-center gap-2 text-white hover:text-[#FAB818] font-bold text-sm md:text-base border-b border-white/10 pb-2 transition-colors"
+                className="flex items-center gap-2.5 text-white font-bold text-lg hover:text-paddy-300 transition-colors"
               >
-                <Phone size={15} className="text-[#FAB818] fill-current" />
+                <Phone size={16} className="text-paddy-400" />
                 <span>{BUSINESS.phone}</span>
               </a>
-
-              <div className="flex items-start gap-2">
-                <MapPin size={15} className="text-[#FAB818] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5">
+                <MapPin size={16} className="text-paddy-400 shrink-0 mt-0.5" />
                 <span className="leading-relaxed">
                   Kathirimedu, Vadakumangudi (Post),<br />
                   Katumanarkovil (TK), Cuddalore District,<br />
                   Tamil Nadu - India.
                 </span>
               </div>
-
               <a
                 href={BUSINESS.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-[#FAB818] transition-colors text-[11px] md:text-xs"
+                className="flex items-center gap-2.5 hover:text-paddy-300 transition-colors text-xs"
               >
-                <MessageCircle size={14} className="text-[#25D366]" />
-                <span>வாட்ஸ்அப்பில் தொடர்பு கொள்ளுங்கள்</span>
+                <MessageCircle size={14} className="text-emerald-400" />
+                <span>WhatsApp-இல் தொடர்பு கொள்ளுங்கள்</span>
               </a>
             </div>
           </div>
 
-          {/* Column 4: Business Hours */}
-          <div className="text-left font-tamil">
-            <h3 className="font-sans font-bold text-white mb-4 text-base tracking-wide uppercase">
+          {/* Hours */}
+          <div className="font-tamil">
+            <h3 className="font-sans font-bold text-white mb-5 text-sm uppercase tracking-[0.15em]">
               Business Hours
             </h3>
-            <div className="flex items-center gap-2 text-xs md:text-sm text-green-200 bg-white/5 border border-white/15 p-3.5 rounded-2xl">
-              <svg className="w-4 h-4 text-[#FAB818] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
-              </svg>
-              <div>
-                <p className="font-bold">24/7 சேவை</p>
-                <p className="opacity-75 text-[11px] mt-0.5">(ஞாயிறு உட்பட அனைத்து நாட்களும்)</p>
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
+              <div className="flex items-center gap-2.5 mb-2">
+                <svg className="w-4 h-4 text-paddy-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" />
+                </svg>
+                <p className="font-bold text-white">24/7 சேவை</p>
               </div>
+              <p className="text-field-200/50 text-xs leading-relaxed">
+                ஞாயிறு உட்பட அனைத்து நாட்களும்,<br />
+                அறுவடை பருவம் முழுவதும்.
+              </p>
             </div>
           </div>
-
         </div>
-
       </div>
 
-      {/* Bottom Bar copywright strip */}
+      {/* Bottom bar */}
       <div className="border-t border-white/10 bg-black/10 py-5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-green-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-field-200/50">
           <p>© 2026 K.A.S Harvesters. All Rights Reserved.</p>
-          <p className="font-tamil flex items-center gap-1 font-semibold">
-            Designed with <span className="text-red-500 animate-pulse">❤️</span> for Farmers
+          <p className="flex items-center gap-1.5">
+            Made with <span className="text-paddy-400">♥</span> for Farmers
           </p>
         </div>
       </div>
-
     </footer>
   );
 }
